@@ -1,49 +1,69 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.16)
 
-project(ImagEditor)
+project(ImagEditor VERSION 1.3.0 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
-set(CMAKE_AUTOUIC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Widgets Sql)
-find_package(OpenCV REQUIRED)
-find_package(Boost REQUIRED COMPONENTS system thread)
-find_package(MySQL REQUIRED)
-find_package(PkgConfig REQUIRED)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
+endif()
 
-# Include directories
-include_directories(${CMAKE_SOURCE_DIR})
-include_directories(${OpenCV_INCLUDE_DIRS})
-include_directories(${MYSQL_INCLUDE_DIRS})
-include_directories(${JSONCPP_INCLUDE_DIRS})
+# scripts/build-opencv.ps1 ile derlenen yerel OpenCV once aranir.
+list(APPEND CMAKE_PREFIX_PATH "${CMAKE_SOURCE_DIR}/deps/opencv")
+set(OpenCV_STATIC ON)
 
-pkg_check_modules(JSONCPP REQUIRED jsoncpp)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Sql LinguistTools)
+find_package(OpenCV REQUIRED COMPONENTS core imgproc)
 
-# Source files
+qt_standard_project_setup()
+
 set(SOURCES
     main.cpp
     mainwindow.cpp
+    imageview.cpp
     imageprocessingservice.cpp
+    appdatabase.cpp
+    historydialog.cpp
+    histogramview.cpp
 )
 
-# Header files
 set(HEADERS
     mainwindow.h
+    imageview.h
     imageprocessingservice.h
+    appdatabase.h
+    historydialog.h
+    histogramview.h
 )
 
-# Add executable
-add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS} ${UIS} ${RESOURCES})
+qt_add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS} resources.qrc)
 
-# Link libraries
-target_link_libraries(${PROJECT_NAME}
-    Qt6::Core
+# Turkce ceviri: derleme sirasinda .qm uretilir ve exe'ye gomulur (:/i18n/imageditor_tr.qm)
+qt_add_translations(${PROJECT_NAME}
+    TS_FILES translations/imageditor_tr.ts
+    RESOURCE_PREFIX /i18n
+    LUPDATE_OPTIONS -no-obsolete
+)
+
+target_compile_definitions(${PROJECT_NAME} PRIVATE APP_VERSION="${PROJECT_VERSION}")
+
+if(WIN32)
+    target_sources(${PROJECT_NAME} PRIVATE app.rc)   # .exe simgesi
+    set_target_properties(${PROJECT_NAME} PROPERTIES WIN32_EXECUTABLE ON)  # konsol penceresi acilmaz
+endif()
+
+target_include_directories(${PROJECT_NAME} PRIVATE ${OpenCV_INCLUDE_DIRS})
+
+target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Widgets
     Qt6::Sql
     ${OpenCV_LIBS}
-    ${MYSQL_LIBRARIES}
-    ${JSONCPP_LIBRARIES}
-    Boost::system
-    Boost::thread)
+)
+
+if(MINGW)
+    # Release'te hata ayiklama sembolleri atilir: daha kucuk exe.
+    target_link_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:Release>:-s>)
+endif()

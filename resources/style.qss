@@ -1,0 +1,216 @@
+/*
+  Palet:  #89A8B2  #B3C8CF  #E5E1DA  #F1F0E8
+  Yazi icin okunabilirlik adina paletteki mavinin koyu tonlari: #2E3A3E (ana), #5E7C86 (ikincil)
+*/
+
+QWidget {
+    background: #F1F0E8;
+    color: #2E3A3E;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+}
+
+QWidget#topBar {
+    border-bottom: 1px solid #B3C8CF;
+}
+
+QWidget#sidePanel {
+    background: #E5E1DA;
+}
+
+QWidget#sliderRow,
+QWidget#sidePanel QLabel,
+QWidget#sidePanel QRadioButton,
+QWidget#sidePanel QCheckBox,
+QWidget#sidePanel QSlider {
+    background: transparent;
+}
+
+QLabel#sectionTitle {
+    color: #5E7C86;
+    font-size: 9pt;
+    font-weight: 600;
+    padding: 2px 0 4px 0;
+}
+
+QLabel#sliderValue {
+    color: #5E7C86;
+    font-size: 9pt;
+}
+QLabel#sliderValue:disabled { color: #A3AFB2; }
+
+QWidget#canvas {
+    background: #F1F0E8;
+    color: #89A8B2;
+}
+
+/* Dugmeler (QPushButton ve QToolButton ayni gorunur) */
+QPushButton, QToolButton {
+    background: #F1F0E8;
+    border: 1px solid #B3C8CF;
+    border-radius: 3px;
+    padding: 5px 14px;
+}
+QPushButton { min-width: 54px; }
+QPushButton:hover, QToolButton:hover     { border-color: #89A8B2; }
+QPushButton:pressed, QToolButton:pressed,
+QToolButton:checked, QToolButton:on      { background: #B3C8CF; border-color: #89A8B2; }
+QPushButton:disabled, QToolButton:disabled {
+    color: #A3AFB2;
+    border-color: #DAD7CF;
+    background: #F1F0E8;
+}
+
+QPushButton#primary, QToolButton#primary {
+    background: #89A8B2;
+    border-color: #89A8B2;
+}
+QPushButton#primary:hover, QToolButton#primary:hover     { background: #7D9DA8; border-color: #7D9DA8; }
+QPushButton#primary:pressed, QToolButton#primary:pressed { background: #6F909B; }
+QPushButton#primary:disabled, QToolButton#primary:disabled {
+    background: #E5E1DA;
+    border-color: #DAD7CF;
+    color: #A3AFB2;
+}
+
+QWidget#sidePanel QToolButton { padding: 5px 6px; }
+QToolButton#small { padding: 1px 7px; font-size: 8.5pt; border-radius: 2px; }
+QToolButton#small:checked { background: #B3C8CF; border-color: #89A8B2; }
+
+QLabel#effectName { color: #2E3A3E; font-size: 11pt; font-weight: 600; }
+QLabel#hint { color: #5E7C86; font-size: 9pt; }
+
+/* Elle deger girme kutusu */
+QSpinBox {
+    background: #F1F0E8;
+    border: 1px solid #B3C8CF;
+    border-radius: 3px;
+    padding: 1px 4px;
+    color: #2E3A3E;
+    selection-background-color: #89A8B2;
+}
+/* Dugmeler gizli; origin verilmezse Qt metin alanini 1 piksele dusuruyor */
+QSpinBox::up-button, QSpinBox::down-button { subcontrol-origin: border; width: 0px; border: none; }
+QSpinBox:hover { border-color: #89A8B2; }
+QSpinBox:focus { border-color: #5E7C86; }
+QSpinBox:disabled { color: #A3AFB2; border-color: #DAD7CF; }
+
+/* Efekt seridi */
+QListWidget#effectStrip {
+    background: #E5E1DA;
+    border: none;
+    border-top: 1px solid #B3C8CF;
+    padding: 6px 4px 0 4px;
+}
+QListWidget#effectStrip::item {
+    border: 2px solid transparent;
+    border-bottom: 2px solid transparent;
+    border-radius: 4px;
+    padding: 3px;
+    margin: 0 2px;
+    color: #2E3A3E;
+}
+QListWidget#effectStrip::item:hover:!selected { background: #F1F0E8; }
+QListWidget#effectStrip::item:selected {
+    background: #F1F0E8;
+    border: 2px solid #89A8B2;
+    color: #2E3A3E;
+}
+
+/* Menuler */
+QMenuBar {
+    background: #F1F0E8;
+    border-bottom: 1px solid #E5E1DA;
+    padding: 2px 6px;
+}
+QMenuBar::item { padding: 4px 10px; background: transparent; }
+QMenuBar::item:selected, QMenuBar::item:pressed { background: #E5E1DA; border-radius: 3px; }
+
+QMenu {
+    background: #F1F0E8;
+    border: 1px solid #B3C8CF;
+    padding: 4px 0;
+}
+QMenu::item { padding: 5px 28px 5px 22px; }
+QMenu::item:selected { background: #B3C8CF; }
+QMenu::item:disabled { color: #A3AFB2; }
+QMenu::separator { height: 1px; background: #E5E1DA; margin: 4px 8px; }
+QMenu::indicator { width: 10px; height: 10px; left: 6px; }
+QMenu::indicator:checked { background: #89A8B2; border: 1px solid #5E7C86; border-radius: 5px; }
+
+/* Gecmis listesi */
+QListWidget {
+    background: #F1F0E8;
+    border: 1px solid #B3C8CF;
+    outline: none;
+}
+QListWidget::item { padding: 6px; border-bottom: 1px solid #E5E1DA; color: #2E3A3E; }
+QListWidget::item:selected { background: #B3C8CF; }
+QListWidget::item:hover:!selected { background: #E5E1DA; }
+
+/* Kaydirma cubugu (yan panel, liste) */
+QScrollArea#sideScroll { background: #E5E1DA; border-right: 1px solid #B3C8CF; }
+QScrollBar:vertical { background: transparent; width: 8px; margin: 0; }
+QScrollBar::handle:vertical { background: #B3C8CF; border-radius: 4px; min-height: 30px; }
+QScrollBar::handle:vertical:hover { background: #89A8B2; }
+QScrollBar:horizontal { background: transparent; height: 8px; margin: 0; }
+QScrollBar::handle:horizontal { background: #B3C8CF; border-radius: 4px; min-width: 30px; }
+QScrollBar::handle:horizontal:hover { background: #89A8B2; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+
+/* Secim kutulari */
+QRadioButton, QCheckBox { spacing: 8px; padding: 3px 0; }
+QRadioButton:disabled, QCheckBox:disabled { color: #A3AFB2; }
+
+QRadioButton::indicator, QCheckBox::indicator {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #89A8B2;
+    background: #F1F0E8;
+}
+QRadioButton::indicator { border-radius: 7px; }
+QRadioButton::indicator:checked {
+    background: qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5,
+                                stop:0 #5E7C86, stop:0.5 #5E7C86, stop:0.6 #F1F0E8, stop:1 #F1F0E8);
+}
+QCheckBox::indicator { border-radius: 2px; }
+QCheckBox::indicator:checked { background: #89A8B2; border-color: #5E7C86; }
+QRadioButton::indicator:disabled, QCheckBox::indicator:disabled { border-color: #C9CFCC; }
+
+/* Kaydiricilar */
+QSlider { min-height: 18px; }
+QSlider::groove:horizontal {
+    height: 4px;
+    background: #F1F0E8;
+    border-radius: 2px;
+}
+QSlider::sub-page:horizontal {
+    background: #89A8B2;
+    border-radius: 2px;
+}
+QSlider::handle:horizontal {
+    width: 12px;
+    margin: -5px 0;
+    border-radius: 7px;
+    background: #F1F0E8;
+    border: 1px solid #89A8B2;
+}
+QSlider::handle:horizontal:hover { background: #B3C8CF; }
+QSlider::sub-page:horizontal:disabled { background: #B3C8CF; }
+QSlider::handle:horizontal:disabled { border-color: #C9CFCC; background: #E5E1DA; }
+
+/* Durum cubugu */
+QStatusBar {
+    background: #E5E1DA;
+    border-top: 1px solid #B3C8CF;
+    color: #5E7C86;
+}
+QStatusBar QLabel { background: transparent; color: #5E7C86; padding: 0 8px; }
+QStatusBar::item { border: none; }
+
+QToolTip {
+    background: #F1F0E8;
+    color: #2E3A3E;
+    border: 1px solid #B3C8CF;
+}
